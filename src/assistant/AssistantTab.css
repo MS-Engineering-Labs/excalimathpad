@@ -1,0 +1,725 @@
+/* The Math assistant's tab (section 8, Math assistant), inside the Sheet
+   panel: colours come from Excalidraw's own theme variables, as the other
+   tabs' do. Every row is one column, a label over its control, so the card
+   fits a 280 px panel with nothing cut. */
+.assistant-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.assistant-card p {
+  margin: 0;
+}
+
+.assistant-card__heading {
+  font-weight: 600;
+}
+
+.assistant-card__field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.assistant-card__field > span:first-child {
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-card select,
+.assistant-card input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--input-bg-color, transparent);
+  color: inherit;
+  font: inherit;
+}
+
+.assistant-card input[aria-invalid='true'] {
+  border-color: #e03131;
+}
+
+/* A field with its button beside it: the eye, Show models. */
+.assistant-card__row {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.assistant-card__row input {
+  flex: 1 1 8rem;
+  width: auto;
+}
+
+.assistant-card__row.is-wrapping {
+  flex-wrap: wrap;
+}
+
+.assistant-card__saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.assistant-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.assistant-card__button {
+  box-sizing: border-box;
+  flex: none;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--island-bg-color, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.assistant-card__button.is-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+
+.assistant-card__button.is-primary {
+  border-color: var(--color-primary, #6965db);
+  background: var(--color-primary, #6965db);
+  color: #fff;
+}
+
+.assistant-card__button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.assistant-card__confirm {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+}
+
+.assistant-card__lines {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-card__problem {
+  color: #e03131;
+}
+
+.assistant-card__link {
+  align-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-gray-50, #868e96);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.assistant-card__note {
+  margin: 0;
+}
+
+/* The conversation (section 8, The conversation): a column, the list of messages over the
+   field. The panel scrolls the tab as one; the field comes last, under the list. */
+.assistant-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.assistant-chat p {
+  margin: 0;
+}
+
+.assistant-chat__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.assistant-chat__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.assistant-chat__empty {
+  display: grid;
+  gap: 8px;
+}
+
+.assistant-chat__suggested {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* A message as plain text, its line breaks kept, with "Sent with this" under it. */
+.assistant-chat__sent-message {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.assistant-chat__message {
+  max-width: 90%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--color-surface-low, #f1f3f5);
+  white-space: pre-wrap;
+}
+
+.assistant-chat__sent {
+  align-self: stretch;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-chat__sent .assistant-card__link {
+  text-align: end;
+  text-decoration: none;
+}
+
+/* The listing as it was sent: read-only, its lines as they went; a long one scrolls sideways. */
+.assistant-chat__listing {
+  justify-self: stretch;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+}
+
+.assistant-chat__listing-heading {
+  font-weight: 600;
+}
+
+.assistant-chat__listing-text {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  white-space: pre;
+  overflow-wrap: normal;
+  color: var(--text-primary-color, inherit);
+}
+
+/* An answer in the small Markdown (section 8, An answer). */
+.assistant-answer {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.assistant-answer__list {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.assistant-answer__list > li + li {
+  margin-top: 2px;
+}
+
+.assistant-answer__code {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--color-surface-low, #f1f3f5);
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+
+/* A reference: the line in the panel's words. It wraps with the prose, never cut. */
+.assistant-chip {
+  display: inline;
+  padding: 0 4px;
+  border: 1px solid var(--color-primary-light, #e0dfff);
+  border-radius: 4px;
+  background: var(--color-primary-light, #e0dfff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.assistant-chip:hover {
+  border-color: var(--color-primary, #6965db);
+}
+
+.assistant-chip[data-state='changed'] {
+  border-style: dashed;
+  background: transparent;
+}
+
+.assistant-chip.is-gone {
+  border-color: var(--default-border-color, #dee2e6);
+  background: transparent;
+  color: var(--color-gray-50, #868e96);
+  cursor: default;
+}
+
+/* Suggested lines: the mark and the block's one Copy, then the lines as source. A long
+   line scrolls the block's source sideways; the Copy stays above it. */
+.assistant-code {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--color-surface-low, #f1f3f5);
+}
+
+.assistant-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.assistant-code__mark {
+  font-size: 11px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-code__source {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.assistant-code__copy {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 4px;
+  background: var(--island-bg-color, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.assistant-chat__answer {
+  display: grid;
+  gap: 4px;
+}
+
+.assistant-chat__status,
+.assistant-chat__hint,
+.assistant-chat__goes-list {
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-chat__goes .assistant-card__link {
+  text-align: start;
+  text-decoration: none;
+}
+
+.assistant-chat__goes-list ul {
+  margin: 4px 0;
+  padding-inline-start: 16px;
+}
+
+.assistant-chat__compose {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.assistant-chat__field {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--input-bg-color, transparent);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+/* The field wraps what is typed (section 8, The conversation). Excalidraw sets `white-space:
+   nowrap` on every textarea inside it (`.excalidraw textarea:not(.excalidraw-wysiwyg)`), so this
+   rule is stronger than that one: the assistant run checks it in both homes. */
+.excalidraw .assistant-chat textarea.assistant-chat__field {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A proposal's card (section 8, Proposals, The card): a heading, its parts and their rows. It
+   fits the panel at 280 px: a long line scrolls sideways inside its row, never the card. */
+.assistant-proposal {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 8px;
+  background: var(--island-bg-color, #fff);
+}
+
+.assistant-proposal__heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.assistant-proposal__part {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.assistant-proposal__part-head,
+.assistant-proposal__row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* "Inserted" and Show on sheet, in Insert's place; "Applied", in Apply's (section 8, The card later). */
+.assistant-proposal__done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-gray-70, #555);
+}
+
+.assistant-proposal__part-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.assistant-proposal__row {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--color-surface-low, #f1f3f5);
+}
+
+.assistant-proposal__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assistant-proposal__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* "Changes 2 results below": opens to those lines; "Breaks 2 lines below" in amber. */
+.assistant-proposal__below {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.assistant-proposal__below > .assistant-proposal__toggle {
+  justify-content: flex-start;
+  color: var(--color-gray-70, #555);
+  text-decoration: underline dotted;
+}
+
+.assistant-proposal__below > .assistant-proposal__toggle.is-broken {
+  color: var(--color-warning-text, #8a5a00);
+}
+
+.assistant-proposal__below .assistant-proposal__line + .assistant-proposal__line {
+  margin-top: 4px;
+}
+
+.assistant-proposal__errors {
+  flex: none;
+  min-width: 16px;
+  border-radius: 8px;
+  background: var(--color-danger, #e03131);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Every line of a row, together: one sideways scroll, so nothing is cut. */
+.assistant-proposal__lines {
+  display: grid;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.assistant-proposal__line {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+}
+
+.assistant-proposal__source,
+.assistant-proposal__result {
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  white-space: pre;
+}
+
+.assistant-proposal__line[data-mark='-'] .assistant-proposal__source {
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-proposal__result {
+  color: var(--color-gray-50, #868e96);
+}
+
+.assistant-proposal__result.is-error {
+  color: var(--color-danger, #e03131);
+}
+
+.assistant-proposal__note {
+  margin: 0;
+  font-size: 12px;
+}
+
+.assistant-proposal__note.is-assumed {
+  color: var(--color-warning-text, #8a5a00);
+}
+
+/* Attachments, the third slice (section 8, Attachments). The tab's body is where a drop falls;
+   while a file is dragged over it, one line covers it, letting every event through. */
+.assistant-tab {
+  position: relative;
+}
+
+.assistant-tab__drop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 16px;
+  border: 2px dashed var(--color-primary, #6965db);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--island-bg-color, #fff) 88%, transparent);
+  color: var(--color-primary, #6965db);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The chips: above the field before Send, under their message after it. A long name wraps. */
+.assistant-chat__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* "Turn this into a sheet", above the field while a file is attached and the field is empty. */
+.assistant-chat__ready {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.assistant-chat__sent-message .assistant-chat__files {
+  justify-content: end;
+}
+
+.assistant-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.assistant-file__words {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assistant-file__thumb,
+.assistant-file__remove,
+.assistant-chat__view {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.assistant-file__thumb img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.assistant-file__remove {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.assistant-file__remove:hover {
+  background: var(--color-surface-low, #f1f3f5);
+}
+
+/* A sent file's control, and the chip of one taken off later Sends: its words dimmed, then "not sent again". */
+.assistant-file:has(.assistant-file__goes) {
+  flex-wrap: wrap;
+}
+
+.assistant-file__goes {
+  flex: none;
+}
+
+.assistant-file[data-goes='false'] .assistant-file__words,
+.assistant-file__off {
+  color: var(--color-gray-50, #868e96);
+}
+
+/* "Sent with this", opened: each file by its name, its size and the name it went under. */
+.assistant-chat__sent-files {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* The picture larger: the tab's width, or less when it is tall, never cut. */
+.assistant-chat__view {
+  width: 100%;
+}
+
+.assistant-chat__view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* On a phone's bottom sheet (section 8, On a phone, 0.15.0). The chat fills the sheet: the list
+   takes what the rest leaves and scrolls by itself, the field stays at the bottom. What doesn't
+   fit even so (the setup card, a confirm) scrolls inside the sheet. */
+.sheet-bottom .assistant-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sheet-bottom .assistant-chat {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.sheet-bottom .assistant-chat > * {
+  flex-shrink: 0;
+}
+
+.sheet-bottom .assistant-chat > .assistant-chat__list {
+  flex: 1 1 0;
+  min-height: 5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Buttons and fields for a finger are at least 40 px. */
+.sheet-bottom .assistant-card__button,
+.sheet-bottom .assistant-code__copy,
+.sheet-bottom .assistant-file__goes,
+.sheet-bottom .assistant-file__remove,
+.sheet-bottom .assistant-card select,
+.sheet-bottom .assistant-card input:not([type='checkbox'], [type='radio']) {
+  min-height: 40px;
+}
+
+.sheet-bottom .assistant-card__button,
+.sheet-bottom .assistant-file__remove {
+  min-width: 40px;
+}
+
+/* The field grows by what it holds (`useGrowingField`): one row, a finger's 40 px, up to six, then
+   it scrolls inside itself. */
+.excalidraw .sheet-bottom .assistant-chat textarea.assistant-chat__field {
+  min-height: 40px;
+  max-height: calc(6 * 1.4em + 20px);
+  padding-block: 9px;
+  line-height: 1.4;
+  overflow-y: auto;
+  resize: none;
+}

@@ -1,0 +1,1285 @@
+/* The Sheet panel's tabs, inside Excalidraw's sidebar (section 8). Colours
+   come from Excalidraw's own theme variables, so dark mode follows. */
+.sheet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px 12px;
+  font-size: 13px;
+  color: var(--color-on-surface, #1e1e1e);
+}
+
+.sheet-panel__filter {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--input-bg-color, transparent);
+  color: inherit;
+  font: inherit;
+}
+
+.sheet-panel__empty {
+  margin: 8px 4px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-panel__group-label {
+  margin: 8px 4px 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-panel__row,
+.sheet-panel__problem,
+.sheet-panel__constant {
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-panel__row:hover,
+.sheet-panel__problem:hover,
+.sheet-panel__constant:not(.is-dimmed):hover,
+.sheet-panel__row:focus-visible,
+.sheet-panel__problem:focus-visible {
+  background: var(--button-hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+/* "Open a line to insert" (section 13): over dimmed buttons that still hover. */
+.sheet-panel__hint {
+  margin: 0 4px;
+  color: var(--color-gray-60, #495057);
+}
+
+.sheet-panel__constant.is-dimmed {
+  cursor: default;
+}
+
+.sheet-panel__constant.is-dimmed > * {
+  opacity: 0.55;
+}
+
+/* Name, value, unit: the numbers line up in their own column. */
+.sheet-panel__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(3.5em, auto);
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+}
+
+.sheet-panel__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet-panel__value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #1971c2;
+}
+
+.sheet-panel__unit {
+  color: var(--color-gray-50, #868e96);
+}
+
+/* A symbol's row has a function's shape (section 9a, Everywhere else). */
+.sheet-panel__row.is-function .sheet-panel__value,
+.sheet-panel__row.is-symbol .sheet-panel__value {
+  font-style: italic;
+  color: var(--color-gray-50, #868e96);
+}
+
+/* A formula's row (section 9a, Everywhere else): the formula typeset, its unit
+   beside it, as in the result cell, in the other rows' unit column. One too
+   wide for its row goes under its name, still at the right, as a constant's
+   long value does. It is never cut: one wider than the panel itself scrolls
+   sideways in its box, its unit still shown. */
+.sheet-panel__row.is-formula {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 2px;
+}
+
+/* As wide as its name here, not a column: KaTeX's subscript runs a fraction of
+   a pixel past its box, which the 2 px keep inside (the gap is 8 px with them). */
+.sheet-panel__row.is-formula .sheet-panel__name {
+  flex: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-right: 2px;
+}
+
+.sheet-panel__formula {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.sheet-panel__formula .sheet-panel__value {
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.sheet-panel__formula .sheet-panel__unit {
+  flex: none;
+  min-width: 3.5em;
+}
+
+.sheet-panel__row.is-error .sheet-panel__value {
+  color: #e03131;
+}
+
+.sheet-panel__problem {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 2px 6px;
+  padding: 5px 6px;
+}
+
+.sheet-panel__mark {
+  grid-row: 1 / 3;
+  color: #e03131;
+}
+
+.sheet-panel__problem.is-warning .sheet-panel__mark {
+  color: #e8590c;
+}
+
+.sheet-panel__message {
+  overflow-wrap: anywhere;
+}
+
+/* Section 4, Unexpected failures: the failure's raw text under the message,
+   and the row's actions; a failed tab's notice. */
+.sheet-panel__raw {
+  grid-column: 2;
+  font: 12px/1.4 ui-monospace, monospace;
+  color: var(--color-gray-50, #868e96);
+  overflow-wrap: anywhere;
+}
+
+.sheet-panel__problem .sheet-panel__where {
+  grid-column: 2;
+}
+
+.sheet-panel__report {
+  padding: 0 6px 6px 26px;
+  font-size: 12px;
+}
+
+.sheet-panel__report .failure-actions__button {
+  padding: 1px 6px;
+  border: 1px solid var(--color-gray-40, #adb5bd);
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-panel__report .failure-actions__report {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.sheet-panel__failed {
+  margin: 12px 8px;
+  color: #e03131;
+}
+
+.sheet-panel__where {
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+/* The Settings tab (section 8). */
+/* The tab is a <fieldset> so View mode can disable it whole (section 8,
+   Preferences): no box of its own, and its controls dimmed while disabled. */
+fieldset.sheet-settings {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+fieldset.sheet-settings:disabled {
+  opacity: 0.5;
+}
+
+.sheet-settings__field {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+}
+
+.sheet-settings select,
+.sheet-settings input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--input-bg-color, transparent);
+  color: inherit;
+  font: inherit;
+}
+
+.sheet-settings__page {
+  display: grid;
+  gap: 4px;
+}
+
+.sheet-settings input[aria-invalid='true'] {
+  border-color: #e03131;
+}
+
+.sheet-settings__kinds {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sheet-settings__kinds th {
+  padding: 2px 4px;
+  font-weight: normal;
+  text-align: left;
+  /*
+   * A longer kind wraps between its words (section 8, 0.6.0): "Viscosidade /
+   * cinemática". The column takes its longest word, so each select has the
+   * room for its units, whole (section 5, Unit systems).
+   */
+  width: 1%;
+  overflow-wrap: normal;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-settings__kinds td {
+  padding: 2px 4px;
+}
+
+/* The Constants tab (section 8): the symbol and its value on one line, as
+   Mathcad lists a constant, then what it is and the names to type. A value
+   too long for that line at a narrow panel (280 px, M4e, #198) goes under
+   the symbol, still at the right. */
+.sheet-panel__constant {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: baseline;
+  padding: 5px 6px;
+  border-radius: 6px;
+}
+
+.sheet-panel__constant-symbol {
+  min-width: 2.5rem;
+}
+
+li + li > .sheet-panel__constant {
+  border-top: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 0;
+}
+
+.sheet-panel__constant-value {
+  max-width: 100%;
+  margin-left: auto;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.sheet-panel__constant-label {
+  flex: 0 0 100%;
+  color: var(--color-gray-60, #495057);
+  font-size: 12px;
+}
+
+.sheet-panel__constant-names {
+  flex: 0 0 100%;
+  color: var(--color-gray-50, #868e96);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  user-select: all;
+}
+
+/* The Symbols tab (section 4, Symbols tab, M4d): each group's buttons wrap
+   in rows; Greek keeps its three (letters, variants, capitals). */
+.sheet-symbols__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.sheet-symbols__buttons + .sheet-symbols__buttons {
+  margin-top: 6px;
+}
+
+.sheet-symbols__button {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--island-bg-color, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sheet-symbols__buttons.is-greek .sheet-symbols__button {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px;
+}
+
+.sheet-symbols__buttons.is-functions .sheet-symbols__button,
+.sheet-symbols__buttons.is-logic .sheet-symbols__button,
+.sheet-symbols__buttons.is-forms .sheet-symbols__button {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.sheet-symbols__button:not(.is-dimmed):hover {
+  background: var(--button-hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+.sheet-symbols__button.is-dimmed {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* A letter that is also a constant (π, σ, α…): a small dot in its corner. */
+.sheet-symbols__button.is-constant::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-primary, #6965db);
+}
+
+/* The Format and Symbols tabs' bordered boxes sit inside the panel, clear of
+   the window's edge: the other tabs' borderless rows can run to it. */
+.sheet-panel.sheet-format,
+.sheet-panel.sheet-symbols {
+  padding: 4px 12px 12px 8px;
+}
+
+.sheet-format__hint .sheet-format__nav-button {
+  flex: none;
+}
+
+/* The Format tab (section 4, Format tab, M4d). The sample is the sheet's own
+   drawing in a light box: the overlay's colour variables are set here, since
+   the panel sits outside the overlay, and in the dark theme it takes the
+   canvas's filter, as math on the sheet does (`DARK_THEME_FILTER`). */
+.sheet-format__sample {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet-format__caption {
+  margin: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-format__drawing {
+  --math-text: #1e1e1e;
+  --math-error: #e03131;
+  --math-warning: #e8590c;
+  --math-quiet: #868e96;
+  --math-rule: #dee2e6;
+  min-height: 48px;
+  overflow-x: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #f8f9fa;
+  pointer-events: none;
+}
+
+.excalidraw.theme--dark .sheet-format__drawing {
+  filter: invert(93%) hue-rotate(180deg);
+}
+
+/* The sheet's body, laid out in the box rather than placed on the canvas. */
+.sheet-format__drawing .math-element__body.is-sample {
+  position: static;
+}
+
+/* A line's sample (section 4, Format tab, M4e): as tall as its line, up to
+   about six rows of 20 px, then it scrolls inside; sideways too, for a part
+   of the math that can't break. The box takes the wheel and a finger for
+   that, and nothing else. A table line may take about twice the height. On a
+   phone's bottom sheet it is 72 px at most, about three rows. The line's own
+   layout is `is-line-sample` in `MathOverlay.css`. */
+.sheet-format__drawing.is-line {
+  box-sizing: border-box;
+  min-height: 38px;
+  max-height: 150px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+
+.sheet-format__drawing.is-line.has-table {
+  max-height: 300px;
+}
+
+.sheet-format__drawing.is-line.is-phone {
+  max-height: 72px;
+}
+
+/* Under a plot line's sample: "Its chart is drawn on the sheet." */
+.sheet-format__chart-note {
+  margin: 0 4px;
+  color: var(--color-gray-50, #868e96);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* The link that moves the edit, then Done, ↑ and ↓. */
+.sheet-format__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sheet-format__nav-keys {
+  display: flex;
+  gap: 4px;
+}
+
+.sheet-format__link {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--color-primary, #1971c2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-format__link:hover {
+  text-decoration: underline;
+}
+
+.sheet-format__nav-button,
+.sheet-format__button {
+  box-sizing: border-box;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 8px;
+  background: var(--island-bg-color, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.sheet-format__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-format__override {
+  margin: 0 4px;
+  color: var(--color-gray-50, #868e96);
+  font-style: italic;
+}
+
+/*
+ * Longer text wraps between words (section 8, Sheet panel, 0.6.0), but a
+ * condition or a name quoted in running text never breaks inside: the line
+ * wraps before it ("… enquanto u > 3 m/s.", "Renomear `rho` para"). A
+ * condition is one box that moves to the next line whole, and wraps inside
+ * only if it is wider than the panel itself, so nothing is cut.
+ */
+.sheet-panel__whole {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.sheet-rename__heading code {
+  white-space: nowrap;
+}
+
+/* One labelled row per property, of large buttons. */
+.sheet-format__row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-format__row-label {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-format__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sheet-format__button.is-bold { font-weight: bold; }
+.sheet-format__button.is-italic { font-style: italic; font-family: Georgia, serif; }
+.sheet-format__button.is-underline { text-decoration: underline; }
+.sheet-format__button.is-size { padding: 0 6px; font-size: 13px; }
+
+.sheet-format__swatch {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sheet-format__swatch.is-text-black { background: #1e1e1e; }
+.sheet-format__swatch.is-text-blue { background: #1971c2; }
+.sheet-format__swatch.is-text-red { background: #e03131; }
+.sheet-format__swatch.is-text-green { background: #2f9e44; }
+.sheet-format__swatch.is-text-orange { background: #e8590c; }
+.sheet-format__swatch.is-text-gray { background: #868e96; }
+.sheet-format__swatch.is-yellow { background: #ffe066; }
+.sheet-format__swatch.is-green { background: #8ce99a; }
+.sheet-format__swatch.is-blue { background: #74c0fc; }
+.sheet-format__swatch.is-red { background: #ffa8a8; }
+.sheet-format__swatch.is-gray { background: #ced4da; }
+.sheet-format__swatch.is-none {
+  background: linear-gradient(to top right, transparent 46%, #e03131 46% 54%, transparent 54%);
+}
+
+.sheet-format__button:hover,
+.sheet-format__nav-button:hover,
+.sheet-format__swatch:hover {
+  border-color: var(--color-gray-50, #868e96);
+}
+
+.sheet-format__button[aria-pressed='true'],
+.sheet-format__swatch[aria-pressed='true'] {
+  border-color: #1971c2;
+  box-shadow: 0 0 0 2px #1971c2;
+}
+
+.sheet-format__button[aria-pressed='true'] {
+  background: var(--color-primary-light, #e7f5ff);
+}
+
+/* The Rules list (section 4, Rules list, M4d), under a math line's rows. */
+.sheet-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--default-border-color, #dee2e6);
+}
+
+.sheet-rules__header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 4px;
+}
+
+.sheet-rules__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-rules__hint {
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-rules__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The condition has the row to itself beside the chip, and ↑ ↓ ✕ sit under
+   it beside the state, so the field keeps its room at the panel's least
+   width, 280 px (section 8, M4e, #198). */
+.sheet-rules__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'chip condition condition'
+    'chip state keys';
+  align-items: center;
+  column-gap: 8px;
+}
+
+.sheet-rules__chip {
+  grid-area: chip;
+  box-sizing: border-box;
+  width: 40px;
+  height: 36px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 8px;
+  background: #fff;
+  color: #1e1e1e;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sheet-rules__chip.is-bold { font-weight: bold; }
+.sheet-rules__chip.is-underline { text-decoration: underline; }
+/* The palette's colours are set in MathOverlay.css. */
+.sheet-rules__chip:is(.is-yellow, .is-green, .is-blue, .is-red, .is-gray) { background: var(--math-highlight); }
+.sheet-rules__chip[class*='is-text-'] { color: var(--math-line); }
+
+.sheet-rules__chip[aria-pressed='true'] {
+  border-color: #1971c2;
+  box-shadow: 0 0 0 2px #1971c2;
+}
+
+/* A rule's condition (section 4, Rules list, M4e): `if` and its text field,
+   which takes the row's width; a condition longer than it scrolls sideways
+   inside the field, as any text field's does. */
+.sheet-rules__condition {
+  grid-area: condition;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 13px/18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.sheet-rules__field {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--input-bg-color, transparent);
+  color: inherit;
+  font: inherit;
+}
+
+/* The field's suggestions, under it: the list the line's own field shows. */
+.sheet-rules__suggest {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  margin: 3px 0 0;
+  padding: 3px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--island-bg-color, #fff);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+  font: 13px/20px system-ui, 'Segoe UI', sans-serif;
+  list-style: none;
+}
+
+.sheet-rules__option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sheet-rules__option.is-highlighted,
+.sheet-rules__option:hover {
+  background: var(--button-hover-bg, #e7f5ff);
+}
+
+.sheet-rules__option-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.sheet-rules__option-detail {
+  overflow: hidden;
+  color: var(--color-gray-50, #868e96);
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.sheet-rules__if {
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-rules__state {
+  grid-area: state;
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-rules__state.is-true { color: #2f9e44; }
+.sheet-rules__state.is-warning { color: #e8590c; }
+
+.sheet-rules__keys {
+  grid-area: keys;
+  display: flex;
+  gap: 2px;
+}
+
+.sheet-rules__key {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-rules__key:hover:not(:disabled) {
+  border-color: var(--default-border-color, #dee2e6);
+}
+
+.sheet-rules__key:disabled,
+.sheet-format__button:disabled,
+.sheet-format__swatch:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sheet-rules__format {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 4px 48px;
+}
+
+.sheet-rules__format .sheet-format__row {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.sheet-rules__format .sheet-format__swatch {
+  width: 26px;
+  height: 26px;
+}
+
+.sheet-rules__add {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border: 1px dashed var(--default-border-color, #ced4da);
+  border-radius: 8px;
+  background: none;
+  color: var(--color-primary, #1971c2);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* A Variables row and its ✎ (section 4, Renaming a name, 0.5.0). The ✎ is
+   always shown, so it works by touch, and stands outside the row's button: a
+   press on it doesn't jump. */
+.sheet-panel__variable {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.sheet-panel__variable .sheet-panel__row {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.sheet-panel__rename {
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-gray-50, #868e96);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-panel__rename:hover,
+.sheet-panel__rename:focus-visible,
+.sheet-panel__rename[aria-expanded='true'] {
+  background: var(--button-hover-bg, rgba(0, 0, 0, 0.05));
+  color: inherit;
+}
+
+/* The rename form, under its row, in the list (section 4, The form, on a
+   Variables row). Everything in it wraps: nothing scrolls sideways at the
+   panel's least width, 280 px. */
+.sheet-rename {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 8px;
+  padding: 8px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 8px;
+}
+
+.sheet-rename p {
+  margin: 0;
+}
+
+.sheet-rename code {
+  font: 12px/1.4 ui-monospace, monospace;
+}
+
+.sheet-rename__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.sheet-rename__field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--input-bg-color, transparent);
+  color: inherit;
+  font: 13px/1.4 ui-monospace, monospace;
+}
+
+.sheet-rename__field[aria-invalid='true'] {
+  border-color: #e03131;
+}
+
+.sheet-rename__reason.is-refused {
+  color: #e03131;
+}
+
+.sheet-rename__reason.is-warning,
+.sheet-rename__count.is-warning {
+  color: #e8590c;
+}
+
+.sheet-rename__reason,
+.sheet-rename__also,
+.sheet-rename__source {
+  overflow-wrap: anywhere;
+}
+
+/* A symbol's later assignment, renamed with it (section 9a): a sentence, its line kept as typed. */
+.sheet-rename__also code {
+  white-space: pre-wrap;
+}
+
+/* The lists are what will be written; a long one scrolls inside, so Rename
+   and Cancel stay near the field. */
+.sheet-rename__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.sheet-rename__line {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-rename__where {
+  font-size: 12px;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-rename__source {
+  white-space: pre-wrap;
+}
+
+.sheet-rename__source mark {
+  border-radius: 3px;
+  background: #ffec99;
+  color: #1e1e1e;
+}
+
+/* A rule's condition stored beside the line, where the name stands in it. */
+.sheet-rename__stored {
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-rename__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-rename__button {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+  background: var(--island-bg-color, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-rename__button.is-primary {
+  border-color: var(--color-primary, #6965db);
+  background: var(--color-primary, #6965db);
+  color: #fff;
+}
+
+/* Rename dimmed: the name is refused, or is the old one. */
+.sheet-rename__button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* By touch, and in a phone's bottom sheet, the ✎ and the form's buttons are
+   40 px or more (section 4, Touch; section 8, On a phone). */
+[data-math-touch] .sheet-panel__rename,
+.sheet-bottom .sheet-panel__rename {
+  width: 40px;
+  min-height: 40px;
+}
+
+[data-math-touch] .sheet-rename__button,
+.sheet-bottom .sheet-rename__button {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* The Formulas tab (section 8a, The Formulas tab): the seven groups, each a
+   header that folds, and their rows; an opened row's formulas each scroll
+   sideways in their own box, at full size, and the rest of the row stays still. */
+.sheet-formulas__group .sheet-panel__group-label {
+  margin: 4px 0 0;
+}
+
+.sheet-formulas__header,
+.sheet-formulas__row {
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-formulas__header {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px;
+}
+
+.sheet-formulas__group-name {
+  min-width: 0;
+}
+
+.sheet-formulas__count {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.sheet-formulas__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 6px;
+}
+
+.sheet-formulas__header:hover,
+.sheet-formulas__row:hover,
+.sheet-formulas__header:focus-visible,
+.sheet-formulas__row:focus-visible {
+  background: var(--button-hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+.sheet-formulas__name {
+  font-weight: 600;
+}
+
+.sheet-formulas__description {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-gray-50, #868e96);
+}
+
+/* An opened row's figure (section 8a, Figures): the row's width, 240 px at most, in the text's colour. */
+.sheet-formulas__figure {
+  max-width: 240px;
+  color: inherit;
+}
+
+.sheet-formulas__figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* What a row matched through, under its description (section 8a, Search). */
+.sheet-formulas__through {
+  font-size: 12px;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-formulas__opened {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 6px 8px;
+  padding: 8px;
+  min-width: 0;
+  border: 1px solid var(--default-border-color, #dee2e6);
+  border-radius: 6px;
+}
+
+.sheet-formulas__formula {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Never broken at an operator: the box scrolls instead. */
+  white-space: nowrap;
+}
+
+.sheet-formulas__meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-gray-50, #868e96);
+  overflow-wrap: anywhere;
+}
+
+.sheet-formulas__place {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-primary, #6965db);
+  border-radius: 6px;
+  background: var(--color-primary, #6965db);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Until placing is built, the button is drawn and does nothing. */
+.sheet-formulas__place.is-dimmed {
+  opacity: 0.45;
+  cursor: default;
+}
+
+[data-math-touch] .sheet-formulas__place,
+.sheet-bottom .sheet-formulas__place {
+  min-height: 40px;
+}
+
+/* An opened own row's saved lines, as typed (section 8a, My formulas). */
+.sheet-formulas__lines {
+  margin: 0;
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* An empty My formulas: its sentence, then Add this sheet's formulas beside it (section 8a, #390). */
+.sheet-formulas__mine-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* Its count of the drawings grouped with it, one grey line (section 8a, The Formulas tab, item 2). */
+.sheet-formulas__drawings {
+  margin: 0;
+  color: var(--color-gray-50, #868e96);
+}
+
+/* The pinned footer (section 8a, The Formulas tab, item 5): always in view at the bottom of
+   the tab, over the list as it scrolls. */
+.sheet-formulas__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: auto;
+  padding: 8px 4px 4px;
+  border-top: 1px solid var(--default-border-color, #dee2e6);
+  background: var(--island-bg-color, #fff);
+}
+
+.sheet-formulas__action {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 1px solid var(--default-border-color, #ced4da);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-formulas__action:hover {
+  background: var(--button-hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+.sheet-formulas__action.is-dimmed {
+  opacity: 0.45;
+  cursor: default;
+}
+
+[data-math-touch] .sheet-formulas__action,
+.sheet-bottom .sheet-formulas__action {
+  min-height: 40px;
+}
+
+.sheet-formulas__clash {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sheet-formulas__question {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.sheet-formulas__reason,
+.sheet-formulas__kept {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-gray-50, #868e96);
+}
+
+.sheet-formulas__problem {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-danger, #e03131);
+  overflow-wrap: anywhere;
+}
+
+/* An own row (section 8a, My formulas): its name and count, then ✎ Rename and 🗑 Remove, which
+   are the Variables rows' ✎ in size, 40 px by touch and in the bottom sheet. */
+.sheet-formulas__own {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.sheet-formulas__own .sheet-formulas__row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sheet-formulas__own-button.is-dimmed {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The rename field holds a name, not code. */
+.sheet-formulas__rename .sheet-rename__field {
+  font: inherit;
+}
+
+.sheet-formulas__rename {
+  margin: 2px 0 6px;
+}
+
+.sheet-formulas__own .sheet-formulas__name {
+  overflow-wrap: anywhere;
+}
+
+/* A remove's toast (section 8a, My formulas): its Undo, a no-focus button. */
+.sheet-formulas__undo {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* A row scrolled into view (a tap's target, an opened row) stops above the pinned footer, not
+   under it: the tab's scroll keeps the footer's height clear at its bottom. */
+.excalidraw .sheet-sidebar .sidebar-tabs-root:has(.sheet-formulas__footer),
+.excalidraw .sheet-bottom__content:has(.sheet-formulas__footer) {
+  scroll-padding-bottom: 104px;
+}
+
+/* By touch its buttons are 40 px high, so the footer is about 200 px: the clear space grows to match. */
+[data-math-touch] .sheet-sidebar .sidebar-tabs-root:has(.sheet-formulas__footer),
+.excalidraw .sheet-bottom__content:has(.sheet-formulas__footer) {
+  scroll-padding-bottom: 212px;
+}

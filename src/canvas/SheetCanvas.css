@@ -1,0 +1,644 @@
+/* Add math and Math settings (docs/spec-v1.md section 8) are items in
+   Excalidraw's More tools dropdown, in its own markup and styles. The heading
+   matches Excalidraw's "Generate". */
+.excalidraw .math-tools__heading {
+  margin: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* One icon width for both items, so "Add math" (a ∑) and "Math settings" (an
+   SVG) start their labels at the same place (#102). */
+.excalidraw .math-tools__heading ~ * .dropdown-menu-item__icon,
+.excalidraw .math-tools__heading ~ .dropdown-menu-item .dropdown-menu-item__icon {
+  display: flex;
+  justify-content: center;
+  width: 1rem;
+  flex: none;
+}
+
+/* Section 8: a red badge counting errors and warnings, on Math settings. */
+.excalidraw .math-tools__badge,
+.excalidraw .sheet-tab__badge,
+[data-math-problems] .App-toolbar__extra-tools-trigger::after {
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  box-sizing: border-box;
+  border-radius: 0.5625rem;
+  background: #e03131;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.excalidraw .math-tools__badge {
+  display: inline-block;
+  margin-left: 0.375rem;
+}
+
+/* While More tools is closed its items are out of sight, so its button
+   carries the same count, and reads as selected while Add math is placing,
+   as it does for Excalidraw's own Frame tool. */
+[data-math-problems] .App-toolbar__extra-tools-trigger {
+  position: relative;
+  overflow: visible;
+}
+
+[data-math-problems] .App-toolbar__extra-tools-trigger::after {
+  content: var(--math-problems);
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  pointer-events: none;
+}
+
+[data-math-placing] .App-toolbar__extra-tools-trigger {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* The reduced panel (docs/spec-v1.md section 4, Selected math element): while
+   only math is selected, the properties panel keeps Opacity, Layers, Align and
+   Actions. Opacity is the one child of the panel's list with a class of its
+   own, and the style sections all come before it, so they are the children
+   with Opacity after them. `mathSelection.excalidraw.test.tsx` pins that order.
+   The list is `.selected-shape-actions` since the canary (`.panelColumn` on 0.18.1). */
+[data-math-selection] .App-menu__left .selected-shape-actions > :has(~ label.control-label) {
+  display: none;
+}
+
+/* The style panel's buttons (docs/spec-v1.md section 8, Style panel buttons), at the bottom
+   beside undo and redo. They show only while Excalidraw draws its full panel, and
+   not in Zen mode, where it slides away. */
+.excalidraw .style-panel-buttons {
+  display: flex;
+  gap: 0.25rem;
+  pointer-events: all;
+}
+
+.exc-regions:not(:has(.App-menu__left)) .style-panel-buttons,
+.excalidraw--zen-mode .style-panel-buttons {
+  display: none;
+}
+
+.excalidraw .style-panel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lg-button-size);
+  height: var(--lg-button-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--border-radius-lg);
+  background-color: var(--color-surface-low);
+  color: var(--icon-fill-color);
+  box-shadow: 0 0 0 1px var(--color-surface-lowest);
+  cursor: pointer;
+}
+
+.excalidraw .style-panel-button:hover {
+  background-color: var(--button-hover-bg, var(--color-surface-high));
+}
+
+.excalidraw .style-panel-button:focus-visible {
+  box-shadow: 0 0 0 1px var(--color-brand-hover);
+}
+
+.excalidraw .style-panel-button[aria-pressed='true'] {
+  background-color: var(--color-surface-primary-container);
+}
+
+/* Excalidraw's `properties-trigger` rule asks for the button itself under the pointer. */
+.excalidraw .style-panel-button svg {
+  width: var(--lg-icon-size);
+  height: var(--lg-icon-size);
+  pointer-events: none;
+}
+
+[data-style-panel='closed'] .App-menu__left {
+  display: none;
+}
+
+/* Shown, the panel stands at the bottom, over the palette that opened it. */
+.excalidraw .exc-region-center-left:has(.App-menu__left) {
+  margin-top: auto;
+}
+
+/* The same on a tablet and a phone, where Excalidraw's panel is compact since
+   the canary: a row of buttons (`.compact-shape-actions`) whose first two are
+   the stroke and background colours, then one that opens the style sections
+   with Opacity last (`.properties-content`), then Actions. The colours go, and
+   in the opened sections everything before Opacity. The touch run holds it,
+   with a drawing as the control. */
+[data-math-selection] .compact-shape-actions .compact-action-item:has(.color-picker-container),
+[data-math-selection] .properties-content :has(~ label.control-label) {
+  display: none;
+}
+
+/* The hint for one math element (section 13), in Excalidraw's own place:
+   its text is hidden and the app's shown instead. */
+[data-math-selection='one'] .HintViewer > span {
+  display: none;
+}
+
+[data-math-selection='one'] .HintViewer::after {
+  content: var(--math-hint);
+}
+
+/* After a touch press it names the taps (section 4, Touch). */
+[data-math-selection='one'][data-math-touch] .HintViewer::after {
+  content: var(--math-hint-touch);
+}
+
+/* Under the lasso (section 8, With a math element) Excalidraw draws no hint
+   for a selection, so the toolbar draws the math hint where .HintViewer
+   would sit, in its style. When Excalidraw does draw one (Alt held), the
+   rules above replace its text instead. */
+[data-math-lasso] .excalidraw .App-toolbar:not(:has(> .HintViewer))::before {
+  content: var(--math-hint);
+  pointer-events: none;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.25rem;
+  text-align: center;
+  color: var(--color-gray-40);
+  font-size: 0.75rem;
+}
+
+[data-math-lasso][data-math-touch] .excalidraw .App-toolbar:not(:has(> .HintViewer))::before {
+  content: var(--math-hint-touch);
+}
+
+[data-math-lasso] .excalidraw.theme--dark .App-toolbar:not(:has(> .HintViewer))::before {
+  color: var(--color-gray-60);
+}
+
+/* The Sheet panel's tabs (section 8): six icons (from M4e with no label: the
+   shown tab's name is a heading over its content), in one segmented control
+   like Excalidraw's own sidebar tabs. */
+.excalidraw .sheet-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.excalidraw .sheet-sidebar__keys {
+  display: contents;
+}
+
+.excalidraw .sheet-sidebar .sidebar-triggers {
+  display: flex;
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--sidebar-border-color);
+  border-radius: 0.625rem;
+  background: var(--default-bg-color);
+}
+
+/* The panel's width (section 8, M4e): 320px, or what the drag handle set,
+   which `SheetCanvas` hands down as `--sheet-panel-width`. Excalidraw sets its
+   own 302px inline on the container, hence `!important`; the canvas's docked
+   width reads the same variable. Six tabs, the dock button and the close
+   button have to fit it down to 280px: the header's padding and gap are
+   small, and the tabs give way, 32px at 320px and about 28px at the least. */
+.excalidraw.excalidraw-container {
+  --right-sidebar-width: var(--sheet-panel-width, 320px) !important;
+}
+
+.excalidraw .sheet-sidebar .sidebar__header {
+  gap: 0.25rem;
+  padding-left: 0.75rem;
+  padding-right: 0.5rem;
+}
+
+/* The drag handle (section 8, M4e): the panel's left edge, the app's own
+   control. Wider for a finger after a touch press. */
+.excalidraw .sheet-sidebar__resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 0.5rem;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+
+[data-math-touch] .sheet-sidebar__resize {
+  width: 1rem;
+}
+
+.excalidraw .sheet-sidebar__resize::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: transparent;
+}
+
+.excalidraw .sheet-sidebar__resize:hover::after,
+.excalidraw .sheet-sidebar__resize:active::after,
+.excalidraw .sheet-sidebar__resize:focus-visible::after {
+  background: var(--color-primary);
+}
+
+/* The shown tab's name, over its content. */
+.excalidraw .sheet-sidebar__heading {
+  margin: 0;
+  padding: 0 0.75rem 0.5rem;
+  color: var(--color-on-surface);
+  font-family: var(--ui-font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.excalidraw .sheet-sidebar .sidebar-triggers {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.excalidraw .sheet-sidebar .sidebar__header__buttons {
+  flex: none;
+}
+
+.excalidraw .sheet-sidebar .sidebar-tab-trigger {
+  flex: 0 1 auto;
+  justify-content: center;
+  min-width: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.excalidraw .sheet-sidebar .sidebar-tabs-root {
+  overflow-y: auto;
+}
+
+/* An icon tab (section 8; icons only from M4e): its name stays in the DOM,
+   visually hidden, as its accessible name; the tooltip is its title. */
+.excalidraw .sheet-sidebar .sheet-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+
+/* A tab's icon, in the sidebar and in the bottom sheet (section 8, On a phone). */
+.excalidraw .sheet-sidebar .sheet-tab svg,
+.excalidraw .sheet-bottom .sheet-tab svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* A tab's name, visually hidden: always in the sidebar; in the bottom sheet on
+   every tab but the active one, and on that one too when its name doesn't fit
+   (0.6.0, `nameFits` in BottomSheet.tsx). */
+.excalidraw .sheet-sidebar:not(.sheet-bottom) .sheet-tab .sheet-tab__label,
+.excalidraw .sheet-bottom__tabs.is-icons .sheet-tab .sheet-tab__label,
+.excalidraw .sheet-bottom .sheet-tab:not([data-state='active']) .sheet-tab__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Problems' error count, on its icon's corner, inside the tab's box. */
+.excalidraw .sheet-tab__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 0.875rem;
+  height: 0.875rem;
+  padding: 0 0.1875rem;
+  border-radius: 0.4375rem;
+  font-size: 0.5625rem;
+  line-height: 0.875rem;
+}
+
+/* The build stamp, the ☰ menu's last line (section 12, Hosted build). */
+.excalidraw .build-stamp {
+  padding: 0.5rem 0 0;
+  color: var(--color-gray-50);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+/* ☰ → Language (section 8, Language, 0.5.0): a custom item laid out as the
+   items around it (icon, label), with Excalidraw's own language `<select>` at
+   its end, as excalidraw.com draws its own. The custom item's top margin is
+   dropped, so the row sits in the list as an item does. */
+.excalidraw .dropdown-menu .language-row {
+  margin-top: 0;
+}
+
+.excalidraw .language-row__field {
+  display: flex;
+  align-items: center;
+  column-gap: 0.625rem;
+  width: 100%;
+  /* An item's height. The custom item already has an item's side padding, and
+     since the canary an item has no margin or border of its own, so the field
+     adds none: the icon and the label line up with Dark mode's above and
+     Preferences' below (0.8.1). */
+  min-height: 2rem;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.excalidraw .language-row__icon {
+  display: flex;
+  flex: none;
+}
+
+.excalidraw .language-row__icon svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+.excalidraw .language-row__label {
+  flex: 1;
+}
+
+.excalidraw .language-row__select {
+  flex: none;
+  max-width: 60%;
+}
+
+/* Math settings' wrapper (#102): it carries Excalidraw's `sidebar-trigger`
+   class only so a floating panel's outside click ignores the item. It has no
+   box, and it hands down the dropdown's text styles, not the square button's:
+   that class sets `line-height: 0`, which hid the item's label. */
+.excalidraw .math-tools__trigger.sidebar-trigger,
+.excalidraw .math-tools__trigger.sidebar-trigger:hover,
+.excalidraw .math-tools__trigger.sidebar-trigger:active {
+  display: contents;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* In an Obsidian tab, Excalidraw's items the plugin hides (docs/spec-v1.md
+   section 8, Inside an Obsidian tab): Web Embed and Mermaid to Excalidraw (one
+   test id), More tools' Generate heading over them, Browse libraries and Copy
+   to clipboard as SVG. The selectors are `VAULT_HIDDEN` in vaultItems.ts;
+   `vaultItems.excalidraw.test.tsx` checks both against the installed package.
+   In both homes from 0.14.0 (section 11a), Copy to
+   clipboard as PNG too, under `EXPORT_CLASS` (`EXPORT_HIDDEN`). */
+.sheet-canvas--vault .App-toolbar__extra-tools-dropdown [data-testid="toolbar-embeddable"],
+.sheet-canvas--vault .App-toolbar__extra-tools-dropdown .dropdown-menu-container > div:not([class]),
+.sheet-canvas--vault .library-menu-browse-button,
+.sheet-canvas--vault .context-menu [data-testid="copyAsSvg"],
+.sheet-canvas--export .context-menu [data-testid="copyAsPng"] {
+  display: none;
+}
+
+/* The Sheet panel on a phone (section 8, On a phone, M4d): a sheet across the
+   bottom of the view, above the overlay and Excalidraw's own bottom bar, just
+   above the on-screen keyboard (`bottom`, set inline from `keyboardTop`). About
+   half of what the keyboard leaves visible (`--sheet-visible`); while a line is
+   open, short: the quick keys, the tab icons and a few rows, scrolling inside.
+   Since the canary Excalidraw's bottom bar has a layer of its own
+   (`--zIndex-ui-bottom`, 60), above the 5 the sheet had: the sheet sits one
+   above it, under Excalidraw's menus and dialogs (`layers.test.ts`). */
+.excalidraw .sheet-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--zIndex-ui-bottom) + 1);
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--sheet-visible, 100%) * 0.5);
+  border-top: 1px solid var(--sidebar-border-color);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--island-bg-color);
+  box-shadow: var(--shadow-island);
+  overflow: hidden;
+}
+
+/* While the Math assistant's tab shows and no line is open (0.15.0): most of what is visible. */
+.excalidraw .sheet-bottom.is-tall {
+  height: calc(var(--sheet-visible, 100%) * 0.85);
+}
+
+.excalidraw .sheet-bottom.is-compact {
+  height: min(15rem, calc(var(--sheet-visible, 100%) * 0.45));
+}
+
+.excalidraw .sheet-bottom__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.excalidraw .sheet-bottom__tabs {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px;
+  border: 1px solid var(--sidebar-border-color);
+  border-radius: 0.625rem;
+  background: var(--default-bg-color);
+}
+
+/* Too narrow for every tab at 40 px and Close inside the frame (eight tabs below
+   386 px, section 8a): the frame goes, the tabs and Close keep their 40 px
+   (`tight` in BottomSheet.tsx, whose FRAME mirrors the padding, gap and border above).
+   Too narrow without the frame too (eight below 360 px), the row scrolls sideways
+   beside Close, with no scrollbar drawn; BottomSheet keeps the active tab in view. */
+.excalidraw .sheet-bottom__bar.is-tight {
+  gap: 0;
+  padding-inline: 0;
+}
+
+.excalidraw .sheet-bottom__bar.is-tight .sheet-bottom__tabs {
+  padding: 0;
+  border-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+/* Buttons for a finger are at least 40 px (section 8, On a phone). */
+.excalidraw .sheet-bottom .sheet-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-on-surface);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.excalidraw .sheet-bottom .sheet-tab[data-state='active'] {
+  flex: 2 1 auto;
+  background: var(--color-surface-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+/* The active tab shows its name only if it fits; otherwise its icon alone. */
+.excalidraw .sheet-bottom__tabs.is-icons .sheet-tab[data-state='active'] {
+  flex: 1 1 0;
+}
+
+.excalidraw .sheet-bottom__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-on-surface);
+  cursor: pointer;
+}
+
+.excalidraw .sheet-bottom__close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.excalidraw .sheet-bottom__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.25rem 0.5rem 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The quick keys (section 4, Touch, M4d): one pinned row of no-focus keys above
+   the tab icons, on whichever tab shows; in the sidebar and the bottom sheet. */
+.excalidraw .sheet-quick-keys {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem 0;
+}
+
+.excalidraw .sheet-quick-keys__key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--sidebar-border-color);
+  border-radius: 0.5rem;
+  background: var(--default-bg-color);
+  color: var(--color-on-surface);
+  font-family: var(--ui-font);
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+
+.excalidraw .sheet-quick-keys__key:active {
+  background: var(--color-surface-primary-container);
+}
+
+/* The panel's notice (section 13): View mode's line at its top, above the tabs. */
+.excalidraw .sheet-panel__notice {
+  margin: 0 0 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--border-radius-md, 6px);
+  background: var(--color-surface-low, #f1f0ff);
+  color: var(--color-on-surface, #1b1b1f);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* Excalidraw's trail layer (laser pointer, lasso, draw to shape, eraser) is
+   fixed at the window's top-left and drawn in window coordinates; inside a
+   box with `contain` or a transform (an Obsidian tab) it would be that box's
+   distance from the pointer. Placed back by the canvas's own offsets
+   (`svgLayer.ts`). */
+[data-math-view] .excalidraw .SVGLayer {
+  position: absolute;
+  left: calc(-1 * var(--math-view-left, 0px));
+  top: calc(-1 * var(--math-view-top, 0px));
+}
+
+/* The welcome screen's quill and name (section 8, App chrome, 0.16.0), in the
+   icon's purple; the rest of the screen keeps Excalidraw's grey. */
+.excalidraw .sheet-welcome__quill {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: #863bff;
+}
+
+.excalidraw .sheet-welcome__name {
+  color: #3b1a8f;
+}
+
+.excalidraw.theme--dark .sheet-welcome__quill {
+  fill: #b18cff;
+}
+
+.excalidraw.theme--dark .sheet-welcome__name {
+  color: #d9c8ff;
+}
+
+/* Its three hints (0.16.0). Excalidraw hides them, with `!important`, in a window
+   up to 780 px high, which is most laptops' at 125% scaling; they fit down to
+   700 px, so they stay until then. */
+@media (min-height: 700px) {
+  .excalidraw .welcome-screen-decor-hint.welcome-screen-decor {
+    display: flex !important;
+  }
+}
+
+/* In that range the name sits lower, clear of the toolbar's hint. */
+@media (min-height: 700px) and (max-height: 780px) {
+  .excalidraw .welcome-screen-center {
+    top: 4rem;
+  }
+}
+
+/* Room for Português's longer words under the toolbar. */
+.excalidraw .welcome-screen-decor-hint--toolbar .welcome-screen-decor-hint__label {
+  width: 140px;
+}
+
+/* Beside a docked Sheet panel the toolbar's hint comes close: ☰'s takes two lines
+   (Excalidraw's own rule waits for 860 px). */
+@media (max-width: 1200px) {
+  .excalidraw .welcome-screen-decor-hint--menu .welcome-screen-decor-hint__label {
+    max-width: 160px;
+  }
+}
